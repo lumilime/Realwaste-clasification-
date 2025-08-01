@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Klasifikasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-green-200 to-blue-400 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white p-6 rounded-xl shadow-lg text-center max-w-md w-full">
+
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Hasil Klasifikasi</h1>
+
+    {% if image_file %}
+      <div class="mb-4 flex justify-center">
+        <img 
+          src="{{ url_for('static', filename='uploads/' + image_file) }}" 
+          alt="Uploaded Image" 
+          class="max-w-full h-auto rounded-lg shadow max-h-64"
+        >
+      </div>
+    {% endif %}
+
+    <div class="space-y-3 mb-4">
+      <p class="text-lg">
+        <span class="font-semibold text-gray-700">Jenis Sampah:</span>
+        <span class="text-blue-600 font-bold">{{ label }}</span>
+      </p>
+
+      <p class="text-lg">
+        <span class="font-semibold text-gray-700">Tingkat Akurasi:</span>
+        <span class="text-green-600 font-bold">{{ prob }}%</span>
+      </p>
+      
+      <!-- Klasifikasi Jenis Sampah -->
+      {% set organic = ['Food', 'Vegetation'] %}
+      {% set anorganic = ['Cardboard', 'Paper', 'Plastic', 'Textile'] %}
+      {% set b3 = ['Trash', 'Metal', 'Glass'] %}
+      
+      {% if label in organic %}
+        <div class="mt-4 p-3 bg-green-100 rounded-lg border-l-4 border-green-500">
+          <p class="font-semibold text-green-800">KATEGORI: ORGANIK</p>
+          <p class="text-sm text-green-700">Tempatkan di: Tempat Sampah Organik</p>
+        </div>
+      {% elif label in anorganic %}
+        <div class="mt-4 p-3 bg-blue-100 rounded-lg border-l-4 border-blue-500">
+          <p class="font-semibold text-blue-800">KATEGORI: ANORGANIK</p>
+          <p class="text-sm text-blue-700">Tempatkan di: Tempat Sampah Anorganik</p>
+        </div>
+      {% elif label in b3 %}
+        <div class="mt-4 p-3 bg-red-100 rounded-lg border-l-4 border-red-500">
+          <p class="font-semibold text-red-800">KATEGORI: B3 (BAHAN BERBAHAYA)</p>
+          <p class="text-sm text-red-700">Tempatkan di: Tempat Sampah B3</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="flex flex-col space-y-3">
+      <a href="{{ url_for('main.upload') }}" 
+         class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+        🔁 Klasifikasi Ulang
+      </a>
+
+      <a href="{{ url_for('main.index') }}" 
+         class="text-gray-600 hover:text-blue-600 hover:underline">
+        ⬅️ Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>

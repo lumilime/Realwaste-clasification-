@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasifikasi Sampah Otomatis</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-blue-300 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-10 rounded-xl shadow-lg text-center max-w-md w-full">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Klasifikasi Sampah<br>Otomatis</h1>
+    <p class="text-gray-600 mb-6">
+      Aplikasi ini menggunakan teknologi AI untuk mengenali jenis sampah secara otomatis, seperti organik, plastik, logam, dan lain-lain. Mudah digunakan, cepat, dan ramah lingkungan.
+    </p>
+    <div class="flex justify-center gap-4">
+    <a href="{{ url_for('main.upload') }}"
+   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center gap-2">
+   <span>➕</span> Upload Gambar Sampah
+    </a>
+      
+     
+    </div>
+  </div>
+
+</body>
+</html>

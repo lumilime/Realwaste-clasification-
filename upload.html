@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Gambar Sampah</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Tambahkan untuk flash messages -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-300 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg text-center max-w-md w-full">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Upload Gambar Sampah</h1>
+    
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-4 p-3 rounded-md bg-{{ 'red' if category == 'error' else 'blue' }}-100 text-{{ 'red' if category == 'error' else 'blue' }}-800">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('main.upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+      <div class="flex flex-col items-center">
+        <label class="block mb-2 text-sm font-medium text-gray-700">
+          Pilih gambar sampah:
+        </label>
+        <input type="file" name="image" accept="image/*" required
+               class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4
+                      file:rounded-lg file:border-0 file:text-sm file:font-semibold
+                      file:bg-blue-600 file:text-white hover:file:bg-blue-700"/>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+        🔍 Klasifikasikan
+      </button>
+    </form>
+
+    <div class="mt-4">
+      <a href="{{ url_for('main.index') }}" class="text-blue-600 hover:underline">← Kembali ke Beranda</a>
+    </div>
+  </div>
+
+</body>
+</html>
